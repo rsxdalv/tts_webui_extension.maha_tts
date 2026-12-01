@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "id": "maha-tts",
+  "title": "Maha",
+  "state": {
+    "seed": 0,
+    "use_random_seed": true,
+    "text": "",
+    "model_name": "Smolie-in",
+    "text_language": "english",
+    "speaker_name": "",
+    "device": "auto",
+    "refresh": 0
+  },
+  "history": "maha-tts",
+  "data": {
+    "speakers": {
+      "source": "ext:speakers",
+      "deps": [
+        "refresh"
+      ]
+    }
+  },
+  "calls": {
+    "ext": [
+      "generate",
+      "open_folder",
+      "speakers",
+      "unload_model"
+    ],
+    "host": [
+      "state.patch",
+      "state.reset"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "flex w-full flex-col gap-y-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex w-full justify-center gap-x-6"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-4"
+                },
+                "children": [
+                  {
+                    "type": "TextArea",
+                    "props": {
+                      "bind": "text",
+                      "label": "Text",
+                      "rows": 6
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex items-center gap-4"
+                    },
+                    "children": [
+                      {
+                        "type": "Radio",
+                        "props": {
+                          "bind": "model_name",
+                          "label": "Model",
+                          "options": [
+                            {
+                              "value": "Smolie-en",
+                              "label": "English"
+                            },
+                            {
+                              "value": "Smolie-in",
+                              "label": "Indian"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "ghost",
+                          "icon": "server-off",
+                          "title": "Unload model",
+                          "onClick": {
+                            "call": "ext:unload_model",
+                            "args": {}
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Radio",
+                    "props": {
+                      "bind": "text_language",
+                      "label": "Text Language",
+                      "options": [
+                        {
+                          "value": "english",
+                          "label": "English"
+                        },
+                        {
+                          "value": "tamil",
+                          "label": "Tamil"
+                        },
+                        {
+                          "value": "telugu",
+                          "label": "Telugu"
+                        },
+                        {
+                          "value": "punjabi",
+                          "label": "Punjabi"
+                        },
+                        {
+                          "value": "marathi",
+                          "label": "Marathi"
+                        },
+                        {
+                          "value": "hindi",
+                          "label": "Hindi"
+                        },
+                        {
+                          "value": "gujarati",
+                          "label": "Gujarati"
+                        },
+                        {
+                          "value": "bengali",
+                          "label": "Bengali"
+                        },
+                        {
+                          "value": "assamese",
+                          "label": "Assamese"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-4"
+                },
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex items-end gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Select",
+                        "props": {
+                          "className": "min-w-0 flex-1",
+                          "bind": "speaker_name",
+                          "label": "Speaker",
+                          "options": "$data.speakers ?? []"
+                        }
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "ghost",
+                          "icon": "folder-open",
+                          "title": "Open the voices folder",
+                          "onClick": {
+                            "call": "ext:open_folder",
+                            "args": {
+                              "path": "'voices/maha-tts'"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "ghost",
+                          "icon": "refresh-cw",
+                          "title": "Refresh the list",
+                          "onClick": {
+                            "call": "host:state.patch",
+                            "args": {
+                              "refresh": "refresh + 1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "p",
+                    "props": {
+                      "className": "text-sm"
+                    },
+                    "children": [
+                      "Note: The speaker audio must be mono at this time."
+                    ]
+                  },
+                  {
+                    "type": "SeedInput",
+                    "props": {
+                      "bind": "seed",
+                      "randomBind": "use_random_seed"
+                    }
+                  },
+                  {
+                    "type": "Radio",
+                    "props": {
+                      "bind": "device",
+                      "label": "Device",
+                      "options": [
+                        {
+                          "value": "auto",
+                          "label": "auto",
+                          "icon": "bot"
+                        },
+                        {
+                          "value": "cpu",
+                          "label": "cpu",
+                          "icon": "cpu"
+                        },
+                        {
+                          "value": "cuda",
+                          "label": "cuda",
+                          "icon": "keyboard-music"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "onClick": {
+                        "call": "host:state.reset"
+                      }
+                    },
+                    "children": [
+                      "Reset Parameters"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex flex-row gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "Maha Output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToMaha"
+              ],
+              "labelKey": "text"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
